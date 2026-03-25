@@ -1,0 +1,305 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  User, 
+  BookOpen, 
+  Upload, 
+  CheckCircle2, 
+  Github, 
+  Mail, 
+  ExternalLink, 
+  FileText,
+  Loader2,
+  Menu,
+  X,
+  GraduationCap,
+  Settings,
+  UtensilsCrossed,
+  Skull,
+  Search,
+  Sparkles,
+  Zap,
+  Music,
+  Heart
+} from 'lucide-react';
+
+const App = () => {
+  const [activeTab, setActiveTab] = useState('home');
+  const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadStatus, setUploadStatus] = useState(null);
+  const [selectedFile, setSelectedFile] = useState(null);
+
+  // 生活感專案數據
+  const projects = [
+    { title: "壽司 vs 燒肉：決策分析", desc: "運用工管系的決策矩陣，分析今晚吃哪一家餐廳的期望值最高。", tech: ["Decision Analysis", "Foodie"] },
+    { title: "學期生存計畫", desc: "精密的讀書排程與考前重點抓漏，目標是與教授和平相處，不離不棄。", tech: ["Risk Management", "Survival"] },
+    { title: "追星小記：靈魂補給", desc: "在繁重的工管課業中，靠著偶像的舞台和周邊活下去。這是我的精神支柱！", tech: ["Fangirl/boy", "Healing"] }
+  ];
+
+  const handleFileUpload = (e) => {
+    const file = e.target.files[0];
+    if (file) {
+      setSelectedFile(file);
+    }
+  };
+
+  const submitAssignment = () => {
+    if (!selectedFile) return;
+    
+    setIsUploading(true);
+    setUploadStatus(null);
+    
+    setTimeout(() => {
+      setIsUploading(false);
+      setUploadStatus('success');
+      setSelectedFile(null);
+      setTimeout(() => setUploadStatus(null), 3000);
+    }, 2000);
+  };
+
+  // 跳轉至 Instagram 的函式
+  const goToInstagram = () => {
+    window.open('https://www.instagram.com/pohan925', '_blank');
+  };
+
+  return (
+    <div className="min-h-screen bg-[#f9fbff] font-sans text-slate-900 transition-colors">
+      {/* 導覽列 */}
+      <nav className="sticky top-0 z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="flex justify-between h-16 items-center">
+            <div className="flex-shrink-0 flex items-center gap-2">
+              <div className="w-10 h-10 bg-orange-500 rounded-xl flex items-center justify-center text-white font-bold text-lg shadow-sm">翰</div>
+              <div>
+                <span className="text-lg font-bold block leading-none">陳柏翰</span>
+                <span className="text-[10px] text-slate-500 uppercase tracking-wider font-bold text-orange-600">NPUST · Survival Mode</span>
+              </div>
+            </div>
+            
+            <div className="hidden md:flex space-x-8">
+              {['home', 'projects', 'assignment'].map((tab) => (
+                <button
+                  key={tab}
+                  onClick={() => setActiveTab(tab)}
+                  className={`px-1 pt-1 border-b-2 text-sm font-medium transition-colors ${
+                    activeTab === tab 
+                    ? 'border-orange-500 text-orange-600' 
+                    : 'border-transparent text-slate-500 hover:text-slate-700 hover:border-slate-300'
+                  }`}
+                >
+                  {tab === 'home' ? '這裡看我' : tab === 'projects' ? '日常碎碎念' : '繳作業傳送門'}
+                </button>
+              ))}
+            </div>
+
+            <div className="md:hidden">
+              <button onClick={() => setIsMenuOpen(!isMenuOpen)} className="text-slate-500">
+                {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
+              </button>
+            </div>
+          </div>
+        </div>
+
+        {isMenuOpen && (
+          <div className="md:hidden bg-white border-b border-slate-200 py-2">
+            {['home', 'projects', 'assignment'].map((tab) => (
+              <button
+                key={tab}
+                onClick={() => { setActiveTab(tab); setIsMenuOpen(false); }}
+                className="block w-full text-left px-6 py-3 text-base font-medium text-slate-600 hover:bg-slate-50"
+              >
+                {tab === 'home' ? '這裡看我' : tab === 'projects' ? '日常碎碎念' : '繳作業'}
+              </button>
+            ))}
+          </div>
+        )}
+      </nav>
+
+      <main className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        {activeTab === 'home' && (
+          <div className="space-y-12 animate-in fade-in duration-500">
+            <section className="flex flex-col-reverse md:flex-row items-center gap-8 md:gap-16">
+              <div className="flex-1 space-y-8 text-center md:text-left">
+                <div className="space-y-2">
+                  <div className="inline-flex items-center gap-2 px-3 py-1 bg-yellow-100 text-yellow-700 rounded-full text-xs font-bold border border-yellow-200 animate-pulse">
+                    <Zap size={14} /> 屏科大生存戰鬥中
+                  </div>
+                  <h1 className="text-5xl md:text-6xl font-black text-slate-900 leading-tight">
+                    嘿！我是 <span className="text-orange-500 relative inline-block">
+                      陳柏翰
+                      <svg className="absolute -bottom-2 left-0 w-full" height="8" viewBox="0 0 100 8" preserveAspectRatio="none">
+                        <path d="M0 5C20 2 40 2 60 5C80 8 100 5 100 5" stroke="#f97316" strokeWidth="4" fill="none" strokeLinecap="round" />
+                      </svg>
+                    </span>
+                  </h1>
+                </div>
+                
+                <div className="space-y-6">
+                  <p className="text-xl md:text-2xl font-semibold text-slate-700 leading-relaxed">
+                    目前在 <span className="text-slate-900 border-b-2 border-slate-900">屏科大工管系</span> 混跡中。
+                  </p>
+                  
+                  <div className="relative p-6 bg-white rounded-2xl shadow-xl shadow-orange-100/50 border border-orange-50 rotate-1">
+                    <p className="text-lg md:text-xl text-slate-600 italic leading-relaxed">
+                      「這學期的終極目標：<span className="text-red-500 font-bold">每一科都不要被當</span>。除此之外，我每天睜開眼都在靈魂拷問：<span className="text-orange-600 font-bold underline decoration-wavy">等一下到底要吃什麼？</span>」
+                    </p>
+                    <div className="absolute -top-3 -right-3 bg-orange-500 text-white p-2 rounded-full shadow-lg">
+                      <Sparkles size={20} />
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex flex-wrap gap-4 justify-center md:justify-start">
+                  <button 
+                    onClick={goToInstagram}
+                    className="flex items-center gap-2 bg-slate-900 text-white px-8 py-4 rounded-2xl font-bold hover:bg-black transition-all shadow-xl hover:-translate-y-1 active:scale-95"
+                  >
+                    <UtensilsCrossed size={18} /> 一起去吃飯
+                  </button>
+                  <button className="flex items-center gap-2 bg-white border-2 border-slate-100 px-8 py-4 rounded-2xl font-bold hover:bg-slate-50 transition-all text-slate-700 shadow-sm">
+                    <Skull size={18} /> 點我救學分
+                  </button>
+                </div>
+              </div>
+
+              <div className="relative">
+                {/* 使用你上傳的照片 S__89481226.jpg */}
+                <div className="w-64 h-64 md:w-80 md:h-80 bg-orange-100 rounded-[2.5rem] overflow-hidden flex items-center justify-center relative shadow-2xl hover:rotate-2 transition-transform duration-500 border-4 border-white ring-8 ring-orange-50">
+                  <img 
+                    src="S__89481226.jpg" 
+                    alt="陳柏翰個人照" 
+                    className="w-full h-full object-cover"
+                    onError={(e) => {
+                      e.target.style.display = 'none';
+                      e.target.nextSibling.style.display = 'block';
+                    }}
+                  />
+                  <User size={140} className="text-orange-500/20 hidden" />
+                  <div className="absolute inset-0 bg-gradient-to-tr from-orange-200/20 to-transparent pointer-events-none"></div>
+                </div>
+                <div className="absolute -bottom-4 -left-4 bg-white p-4 rounded-2xl shadow-xl flex items-center gap-2 border border-slate-50 animate-bounce z-10">
+                  <span className="text-2xl">🍱</span>
+                  <span className="text-sm font-bold text-slate-700">肚子餓了</span>
+                </div>
+              </div>
+            </section>
+
+            <section className="pt-10">
+              <h2 className="text-2xl font-bold mb-8 flex items-center gap-2">
+                <Search className="text-orange-600" /> 當前生命指標
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6">
+                {[
+                  { icon: <Skull size={20} className="text-red-500" />, title: "求生欲", desc: "教授的眼神是我努力的方向，只要不被當，什麼都好談。" },
+                  { icon: <Music size={20} className="text-pink-500" />, title: "追星力", desc: "聽著偶像的歌寫報告，是保持神智清醒的唯一方法。" },
+                  { icon: <BookOpen size={20} className="text-blue-500" />, title: "修課中", desc: "努力學習如何用工管的效率，在最短時間內把泡麵泡好。" }
+                ].map((item, idx) => (
+                  <div key={idx} className="p-6 bg-white border border-slate-100 rounded-3xl shadow-sm hover:shadow-md transition-all group">
+                    <div className="mb-3 p-3 bg-slate-50 w-fit rounded-xl group-hover:scale-110 transition-transform">{item.icon}</div>
+                    <h3 className="font-bold text-slate-800 mb-1">{item.title}</h3>
+                    <p className="text-sm text-slate-500 leading-relaxed">{item.desc}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          </div>
+        )}
+
+        {activeTab === 'projects' && (
+          <div className="space-y-8 animate-in slide-in-from-bottom-4 duration-500">
+            <div>
+              <h2 className="text-3xl font-bold text-slate-900">日常碎碎念</h2>
+              <p className="text-slate-500 mt-2">那些關於學分與脂肪的奮鬥紀錄</p>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+              {projects.map((p, i) => (
+                <div key={i} className="bg-white rounded-3xl border border-slate-200 overflow-hidden hover:shadow-xl transition-all flex flex-col group">
+                  <div className="h-32 bg-orange-50 flex items-center justify-center text-orange-200 group-hover:bg-orange-100 transition-colors">
+                    {i === 2 ? <Music size={48} className="text-pink-400" /> : <UtensilsCrossed size={48} />}
+                  </div>
+                  <div className="p-6 flex-1 flex flex-col">
+                    <h3 className="text-xl font-bold text-slate-800">{p.title}</h3>
+                    <p className="text-slate-600 text-sm mt-2 flex-1">{p.desc}</p>
+                    <div className="flex flex-wrap gap-2 pt-4">
+                      {p.tech.map(t => (
+                        <span key={t} className={`px-3 py-1 text-[10px] font-bold rounded-full uppercase tracking-wider ${t === 'Healing' ? 'bg-pink-50 text-pink-500' : 'bg-slate-100 text-slate-500'}`}>{t}</span>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {activeTab === 'assignment' && (
+          <div className="max-w-2xl mx-auto space-y-8 animate-in zoom-in-95 duration-500">
+            <div className="text-center space-y-4">
+              <h2 className="text-4xl font-black text-slate-900">作業生存包</h2>
+              <p className="text-slate-600 font-medium">把靈魂（作業）傳上來，祈禱教授今天心情很好。</p>
+            </div>
+
+            <div className="bg-white p-10 rounded-[3rem] border-2 border-dashed border-orange-200 hover:border-orange-400 transition-all shadow-xl shadow-orange-50/50">
+              <div className="flex flex-col items-center justify-center space-y-6">
+                <div className={`w-24 h-24 rounded-3xl flex items-center justify-center transition-all duration-500 ${selectedFile ? 'bg-orange-500 text-white shadow-lg rotate-12' : 'bg-orange-50 text-orange-500'}`}>
+                  {selectedFile ? <FileText size={48} /> : <Upload size={48} />}
+                </div>
+                
+                <div className="text-center">
+                  <label htmlFor="file-upload" className="cursor-pointer group">
+                    <span className="bg-slate-900 text-white px-10 py-4 rounded-2xl font-bold hover:bg-black transition-all inline-block shadow-lg">
+                      選取我的心血
+                    </span>
+                    <input id="file-upload" type="file" className="hidden" onChange={handleFileUpload} />
+                  </label>
+                  <div className="mt-4">
+                    {selectedFile ? (
+                      <div className="text-orange-700 font-bold bg-orange-50 px-6 py-2 rounded-full inline-block animate-bounce">
+                        目標鎖定：{selectedFile.name}
+                      </div>
+                    ) : (
+                      <p className="text-sm text-slate-400 font-medium italic">PDF, Excel... 只要能過，什麼都行</p>
+                    )}
+                  </div>
+                </div>
+
+                {selectedFile && (
+                  <button 
+                    onClick={submitAssignment}
+                    disabled={isUploading}
+                    className={`w-full py-5 rounded-2xl font-black text-white transition-all flex items-center justify-center gap-2 shadow-xl ${isUploading ? 'bg-slate-400 cursor-not-allowed' : 'bg-gradient-to-r from-orange-500 to-orange-600 hover:scale-[1.02]'}`}
+                  >
+                    {isUploading ? (
+                      <><Loader2 className="animate-spin" size={24} /> 正努力傳送中...</>
+                    ) : (
+                      '發射作業！拜託讓我過！'
+                    )}
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {uploadStatus === 'success' && (
+              <div className="flex items-center gap-4 p-6 bg-green-500 text-white rounded-[2rem] animate-in slide-in-from-top-4 shadow-xl shadow-green-100">
+                <CheckCircle2 size={32} />
+                <div className="flex-1">
+                  <p className="font-bold text-lg">繳交成功！</p>
+                  <p className="text-sm text-green-50">你的作業已送達。現在，大聲告訴我：等一下要吃什麼？</p>
+                </div>
+              </div>
+            )}
+          </div>
+        )}
+      </main>
+
+      <footer className="mt-20 py-12 bg-white border-t border-slate-100">
+        <div className="max-w-5xl mx-auto px-4 text-center space-y-4">
+          <p className="text-slate-400 text-sm font-bold tracking-tight">© 2024 陳柏翰 · 屏科大生存戰士</p>
+          <p className="text-[10px] text-slate-300 tracking-widest uppercase font-black italic">No Fs, Just Foods & Idols.</p>
+        </div>
+      </footer>
+    </div>
+  );
+};
+
+export default App;
